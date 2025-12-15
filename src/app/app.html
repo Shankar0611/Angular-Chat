@@ -1,0 +1,32 @@
+<div class="parent_container">
+  <div style="margin: 10px;">
+    <div *ngFor="let message of messagesList()">
+      <div class="message_container" [ngStyle]="{ 'justify-content': message.isOwn ? 'flex-end' : 'flex-start' }">
+        <div [ngClass]="message.isOwn ? 'own_message' : 'user_message'">
+          <p>
+            {{message.sender}}
+          </p>
+          <p>
+            {{message.content}}
+          </p>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="typingUser()" class="message_container" style="justify-content: flex-start;">
+      <div class="user_message">
+        <p>
+          User
+        </p>
+        <p>
+          {{ typingUser() }} is typing...
+        </p>
+      </div>
+    </div>
+    <div class="bottom_container">
+      <textarea class="text_content" [(ngModel)]="message" (input)="onTyping()" type="text" name="" id=""
+        placeholder="Type something"></textarea>
+      <button class="send_btn" (click)="sendMessage()">Send</button>
+    </div>
+
+  </div>
+</div>
